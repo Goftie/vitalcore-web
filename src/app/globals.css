@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Vital Core design tokens (CI) — see vitalcore-design-tokens.md
+   ------------------------------------------------------------------ */
+@theme {
+  /* CI colours */
+  --color-orange: #fd562a; /* Vital Orange (CI) — surfaces, logo, large type */
+  --color-orange-700: #cf3c16; /* orange for buttons/small text, passes AA */
+  --color-orange-800: #a82c0e; /* hover */
+  --color-core: #841000; /* Core Red (CI) */
+  --color-charcoal: #2a2424; /* Charcoal (CI) */
+  --color-cream: #fffaf8; /* Cream (CI) */
+  --color-blush: #f4e3db; /* warm card ground */
+  --color-blush-strong: #f9d5c6;
+  --color-muted: #6b6363;
+  --color-notify: #e0261b; /* cart dot */
+  --color-drive: #c5c86f; /* DRIVE product photo ground */
+
+  /* layout */
+  --breakpoint-nav: 53.8125rem; /* 861px — full desktop navigation from here up */
+  --radius-card: 1.5rem;
+  --shadow-offset: 0 10px 0 var(--color-orange);
+  --shadow-offset-core: 0 10px 0 var(--color-core);
+
+  --animate-marquee: marquee 32s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes float {
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+}
+
+@theme inline {
+  /* fonts come from next/font (Nohemi, local) and @fontsource (Instrument Sans) */
+  --font-head: var(--font-nohemi), system-ui, sans-serif;
+  --font-sans: "Instrument Sans Variable", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-cream text-charcoal font-sans antialiased;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-charcoal);
+    outline-offset: 3px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-cream);
+  }
+}
+
+@layer components {
+  /* headings in Nohemi */
+  .h-display,
+  .h-section {
+    font-family: var(--font-head);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: -0.012em;
+    line-height: 0.96;
+  }
+  .h-display {
+    font-size: clamp(52px, 9vw, 132px);
+  }
+  .h-section {
+    font-size: clamp(40px, 6vw, 88px);
+  }
+  .eyebrow {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* scroll reveal (see components/ui/Reveal.tsx) */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity 0.8s ease,
+      transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .reveal.is-in {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* add-to-cart panel (CartPeek) */
+@keyframes peek-pop {
+  from { transform: scale(0) rotate(-90deg); }
+  to { transform: scale(1) rotate(0); }
+}
+@keyframes peek-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes peek-drop {
+  from { transform: translateY(-14px) rotate(-12deg) scale(.7); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes peek-drain {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
