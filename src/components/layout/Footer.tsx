@@ -2,17 +2,18 @@ import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
 import { Lettering, letteringWidth } from "@/components/brand/Lettering";
 import { SoonLink } from "@/components/ui/SoonLink";
+import { socials } from "@/data/site";
 import { SignupForm } from "./SignupForm";
 
 const LINE_1 = ["VITAL", "TO"];
 const LINE_2 = ["YOUR", "CORE"];
 
-const columns: { title: string; links: { label: string; href: string | null }[] }[] = [
+const columns: { title: string; links: { label: string; href: string | null; external?: boolean }[] }[] = [
   { title: "Products", links: [{ label: "Shop All", href: "/#products" }] },
   {
     title: "Learn",
     links: [
-      { label: "About Us", href: "/#philosophy" },
+      { label: "About Us", href: "/philosophy" },
       { label: "Blog", href: null },
     ],
   },
@@ -27,9 +28,10 @@ const columns: { title: string; links: { label: string; href: string | null }[] 
   {
     title: "Socials",
     links: [
-      { label: "Instagram", href: null },
-      { label: "Facebook", href: null },
-      { label: "Line Official", href: null },
+      { label: "Instagram", href: socials.instagram, external: true },
+      { label: "Facebook", href: socials.facebook, external: true },
+      { label: "Line Official", href: socials.line, external: true },
+      { label: "Email", href: socials.email ? `mailto:${socials.email}` : null },
     ],
   },
 ];
@@ -67,7 +69,15 @@ export function Footer() {
               <ul className="grid gap-2.5 text-[15px] font-semibold uppercase tracking-[.04em]">
                 {col.links.map((l) => (
                   <li key={l.label}>
-                    {l.href ? (
+                    {l.href && l.external ? (
+                      <a href={l.href} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                        {l.label}
+                      </a>
+                    ) : l.href?.startsWith("mailto:") ? (
+                      <a href={l.href} className="hover:underline">
+                        {l.label}
+                      </a>
+                    ) : l.href ? (
                       <Link href={l.href} className="hover:underline">
                         {l.label}
                       </Link>

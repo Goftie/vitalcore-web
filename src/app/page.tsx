@@ -145,7 +145,7 @@ export default function HomePage() {
                   ingredients and thoughtful formulations, we create supplements designed to support a more balanced approach to
                   everyday living.
                 </p>
-                <Cta href="/#philosophy" variant="cream">
+                <Cta href="/philosophy" variant="cream">
                   Discover Our Philosophy
                 </Cta>
               </Reveal>

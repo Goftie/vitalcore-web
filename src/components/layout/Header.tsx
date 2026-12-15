@@ -85,7 +85,7 @@ export function Header({ variant = "solid" }: { variant?: "overlay" | "solid" })
           <nav aria-label="Main" className="hidden gap-8 text-sm font-semibold uppercase tracking-[.08em] nav:flex">
             {[
               ["Shop", "/#products"],
-              ["Our Philosophy", "/#philosophy"],
+              ["Our Philosophy", "/philosophy"],
             ].map(([label, href]) => (
               <Link
                 key={label}
@@ -172,7 +172,7 @@ export function Header({ variant = "solid" }: { variant?: "overlay" | "solid" })
             </Link>
           </li>
           <li>
-            <Link href="/#philosophy" onClick={() => setMenuOpen(false)}>
+            <Link href="/philosophy" onClick={() => setMenuOpen(false)}>
               Our Philosophy
             </Link>
           </li>
